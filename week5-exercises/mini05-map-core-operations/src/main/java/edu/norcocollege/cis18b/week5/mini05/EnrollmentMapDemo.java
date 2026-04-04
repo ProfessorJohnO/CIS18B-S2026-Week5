@@ -6,6 +6,28 @@ import java.util.Map;
 
 public class EnrollmentMapDemo {
 
+    static class MutableKey {
+        String key;
+
+        MutableKey(String key) {
+            this.key = key;
+        }
+
+        public int hashCode() {
+            return key.hashCode();
+        }
+
+        public boolean equals(Object obj) {
+            if (this == obj) return true;
+            if (!(obj instanceof MutableKey)) return false;
+            return key.equals(((MutableKey) obj).key);
+        }
+
+        public String toString() {
+            return key;
+        }
+    }
+
     public static void main(String[] args) {
         Map<String, Integer> enrollment = new HashMap<>();
 
@@ -13,11 +35,9 @@ public class EnrollmentMapDemo {
         enrollment.put("SEC-102", 28);
         enrollment.put("SEC-099", 12);
 
-        // Core map lifecycle operations.
         enrollment.put("SEC-101", 32);
         enrollment.remove("SEC-099");
 
-        // Lambda-based updates.
         enrollment.merge("SEC-101", 1, Integer::sum);
         enrollment.compute("SEC-102", (key, value) -> value == null ? 1 : value + 2);
         enrollment.replace("SEC-102", enrollment.get("SEC-102"), 28);
@@ -34,6 +54,15 @@ public class EnrollmentMapDemo {
         departments.computeIfAbsent("CIS", key -> new java.util.ArrayList<>()).add("SEC-102");
         System.out.println("Grouped sections: " + departments);
 
-        // TODO: Demonstrate and explain why mutable keys are hazardous in hash-based maps.
+        Map<MutableKey, String> map = new HashMap<>();
+        MutableKey mk = new MutableKey("A");
+
+        map.put(mk, "Value for A");
+        System.out.println("Before mutation: " + map.get(mk));
+
+        mk.key = "B";
+
+        System.out.println("After mutation: " + map.get(mk));
+        System.out.println("Map contents: " + map);
     }
 }
