@@ -25,7 +25,8 @@ public class CollectionSelectionClinic {
             new Scenario("Student score lookup by ID", "Map", "Key-based lookup is the core operation.", "HashMap"),
             new Scenario("Help desk intake", "Queue", "First ticket in should be processed first.", "ArrayDeque"),
             new Scenario("Undo operations", "Deque", "LIFO behavior is needed for undo.", "ArrayDeque"),
-            new Scenario("Student grades", "Vector", "Size of array needs to grow as more objects are added", "Stack")
+            // My own scenario
+            new Scenario("Student grades", "SortedSet", "Sorting by most recent date is most optimal", "TreeSet")
         );
 
         for (Scenario scenario : scenarios) {

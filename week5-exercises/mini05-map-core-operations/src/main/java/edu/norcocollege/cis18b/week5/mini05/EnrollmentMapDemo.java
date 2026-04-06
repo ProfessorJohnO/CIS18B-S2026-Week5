@@ -35,5 +35,7 @@ public class EnrollmentMapDemo {
         System.out.println("Grouped sections: " + departments);
 
         // TODO: Demonstrate and explain why mutable keys are hazardous in hash-based maps.
+        // As you can see, mutable keys are hazardous in hash-based maps because each key are supposed to be unique and are
+        // not supposed to change.
     }
 }

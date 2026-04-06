@@ -26,6 +26,10 @@ public class AgendaEditor {
                 iterator.add("Reflection");
             }
 
+            if (step.equals("Optional")) {
+                iterator.remove();
+            }
+
             // TODO: Remove any item labeled "Optional" using iterator-safe mutation.
         }
     }

@@ -27,4 +27,5 @@ public class Playlist implements Iterable<PlaylistItem> {
     }
 
     // TODO: Add a third traversal strategy for the extension challenge.
+    public Iterator<
 }
