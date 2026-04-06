@@ -26,7 +26,7 @@ public class AgendaEditor {
                 iterator.add("Reflection");
             }
 
-            if (step.equals("Optional")) {
+            if ("Optional".equals(step)) {
                 iterator.remove();
             }
 
