@@ -25,8 +25,10 @@ public class AgendaEditor {
                 iterator.set("Live Demo");
                 iterator.add("Reflection");
             }
-
-            // TODO: Remove any item labeled "Optional" using iterator-safe mutation.
+            // remove any item that is labeled "Optional"
+            if ("Optional".equals(step)) {
+                iterator.remove();
+            }
         }
     }
 
