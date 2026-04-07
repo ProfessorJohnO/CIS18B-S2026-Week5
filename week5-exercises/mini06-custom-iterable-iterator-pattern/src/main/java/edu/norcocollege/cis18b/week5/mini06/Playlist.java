@@ -26,6 +26,10 @@ public class Playlist implements Iterable<PlaylistItem> {
         return sorted.iterator();
     }
 
-    // TODO: Add a third traversal strategy for the extension challenge.
-    public Iterator<
+    // third traversal iterator
+    public Iterator<PlaylistItem> alphabeticalIterator() {
+        List<PlaylistItem> sorted = new ArrayList<>(items);
+        sorted.sort(Comparator.comparing(PlaylistItem::getTitle));
+        return sorted.iterator();
+    }   
 }

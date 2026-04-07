@@ -27,12 +27,11 @@ public class DequeWorkbench {
 
         undoStack.push("rename file");
         undoStack.push("insert checkpoint");
+        // new stack action
         undoStack.push("delete line");
 
         while (!undoStack.isEmpty()) {
             System.out.println("Undo popped: " + undoStack.pop());
         }
-
-        // TODO: Add one more stack action and show the updated LIFO behavior.
     }
 }

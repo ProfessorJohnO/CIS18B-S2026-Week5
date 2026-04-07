@@ -36,7 +36,5 @@ public class CollectionSelectionClinic {
             System.out.println("Implementation hint: " + scenario.implementationHint);
             System.out.println();
         }
-
-        // TODO: Add one more scenario from your own domain and justify the choice.
     }
 }

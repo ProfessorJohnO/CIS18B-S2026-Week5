@@ -8,6 +8,8 @@ public class EnrollmentMapDemo {
 
     public static void main(String[] args) {
         Map<String, Integer> enrollment = new HashMap<>();
+        // mutable key map
+        Map<MutableKey, String> map = new HashMap<>();
 
         enrollment.put("SEC-101", 30);
         enrollment.put("SEC-102", 28);
@@ -34,9 +36,7 @@ public class EnrollmentMapDemo {
         departments.computeIfAbsent("CIS", key -> new java.util.ArrayList<>()).add("SEC-102");
         System.out.println("Grouped sections: " + departments);
 
-        // TODO: Demonstrate and explain why mutable keys are hazardous in hash-based maps.
-        Map<MutableKey, String> map = new HashMap<>();
-
+        // Mutable key demonstration
         MutableKey mutatedKey = new MutableKey("A");
 
         map.put(mutatedKey, "Value for A");
@@ -45,6 +45,8 @@ public class EnrollmentMapDemo {
         mutatedKey.key = "B";
 
         System.out.println("Map after mutation: " + map.get(mutatedKey));
+        System.out.println("Map contents: " + map);
+
         // As you can see, mutable keys are hazardous in hash-based maps because each key are supposed to be unique and are
         // not supposed to change.
     }
