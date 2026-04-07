@@ -35,5 +35,14 @@ public class EnrollmentMapDemo {
         System.out.println("Grouped sections: " + departments);
 
         // TODO: Demonstrate and explain why mutable keys are hazardous in hash-based maps.
+
+        Map<int[], String> test = new HashMap<>();
+        int[] hashKey = {1};
+        test.put(hashKey, "First Value");
+        System.out.println("Before changing key: " + test.get(hashKey));
+        hashKey[0] = 2;
+        System.out.println("After changing key: " + test.get(hashKey));
+        System.out.println("Mutable key hazard: Changing the key will break the hashMap and will make retrieving data run into issues");
+
     }
 }

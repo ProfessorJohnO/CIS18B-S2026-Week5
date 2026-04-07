@@ -14,6 +14,7 @@ public class PlaylistDemo {
 
         System.out.println("Default order: " + titles(playlist.iterator()));
         System.out.println("Priority order: " + titles(playlist.priorityIterator()));
+        System.out.println("Alphabetical order: " + titles(playlist.alphabeticalOrder()));
 
         // TODO: Add a brief reflection in your submission about when built-in iteration would be enough.
     }
