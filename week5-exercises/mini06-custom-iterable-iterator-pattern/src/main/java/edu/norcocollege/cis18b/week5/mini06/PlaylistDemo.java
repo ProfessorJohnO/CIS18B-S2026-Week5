@@ -7,22 +7,32 @@ import java.util.List;
 public class PlaylistDemo {
 
     public static void main(String[] args) {
+
         Playlist playlist = new Playlist();
-        playlist.add(new PlaylistItem("Intro", 1));
-        playlist.add(new PlaylistItem("Demo", 2));
-        playlist.add(new PlaylistItem("Quiz", 3));
 
-        System.out.println("Default order: " + titles(playlist.iterator()));
-        System.out.println("Priority order: " + titles(playlist.priorityIterator()));
+        playlist.add(new PlaylistItem("Intro",1));
+        playlist.add(new PlaylistItem("Demo",2));
+        playlist.add(new PlaylistItem("Quiz",3));
 
-        // TODO: Add a brief reflection in your submission about when built-in iteration would be enough.
+        System.out.println("Default order: " +
+                titles(playlist.iterator()));
+
+        System.out.println("Priority order: " +
+                titles(playlist.priorityIterator()));
+
+        System.out.println(
+        "Reflection: Built-in iteration works when simple traversal is needed, but custom iterators allow multiple traversal strategies."
+        );
     }
 
-    static List<String> titles(Iterator<PlaylistItem> iterator) {
+    static List<String> titles(Iterator<PlaylistItem> iterator){
+
         List<String> titles = new ArrayList<>();
-        while (iterator.hasNext()) {
+
+        while(iterator.hasNext()) {
             titles.add(iterator.next().getTitle());
         }
+
         return titles;
     }
 }
