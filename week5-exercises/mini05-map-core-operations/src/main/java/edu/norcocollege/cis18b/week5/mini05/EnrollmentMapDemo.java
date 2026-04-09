@@ -1,39 +1,49 @@
 package edu.norcocollege.cis18b.week5.mini05;
 
 import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
 
 public class EnrollmentMapDemo {
 
     public static void main(String[] args) {
+        System.out.println("\n=== ENROLLMENT MAP DEMO ===\n");
+        
         Map<String, Integer> enrollment = new HashMap<>();
-
-        enrollment.put("SEC-101", 30);
-        enrollment.put("SEC-102", 28);
-        enrollment.put("SEC-099", 12);
-
-        // Core map lifecycle operations.
-        enrollment.put("SEC-101", 32);
-        enrollment.remove("SEC-099");
-
-        // Lambda-based updates.
-        enrollment.merge("SEC-101", 1, Integer::sum);
-        enrollment.compute("SEC-102", (key, value) -> value == null ? 1 : value + 2);
-        enrollment.replace("SEC-102", enrollment.get("SEC-102"), 28);
-
-        enrollment.forEach((section, count) -> System.out.println(section + " -> " + count));
-        System.out.println("Removed SEC-099");
-        System.out.println("Updated with merge/compute operations.");
-
-        Map<String, Integer> defaults = Map.of("retryLimit", 3, "waitlistCap", 10);
-        System.out.println("Defaults: " + defaults);
-
-        Map<String, List<String>> departments = new HashMap<>();
-        departments.computeIfAbsent("CIS", key -> new java.util.ArrayList<>()).add("SEC-101");
-        departments.computeIfAbsent("CIS", key -> new java.util.ArrayList<>()).add("SEC-102");
-        System.out.println("Grouped sections: " + departments);
-
-        // TODO: Demonstrate and explain why mutable keys are hazardous in hash-based maps.
+        
+        // Add data
+        enrollment.put("CIS-101", 30);
+        enrollment.put("CIS-102", 28);
+        enrollment.put("CIS-103", 25);
+        
+        System.out.println("Initial: " + enrollment);
+        
+        // Basic operations
+        enrollment.put("CIS-101", 32);
+        enrollment.remove("CIS-103");
+        System.out.println("After update/remove: " + enrollment);
+        
+        // Lambda operations
+        enrollment.merge("CIS-101", 2, Integer::sum);
+        System.out.println("After merge (+2): " + enrollment);
+        
+        enrollment.compute("CIS-102", (k, v) -> v + 3);
+        System.out.println("After compute (+3): " + enrollment);
+        
+        enrollment.computeIfAbsent("CIS-104", k -> 15);
+        System.out.println("After computeIfAbsent: " + enrollment);
+        
+        // forEach with lambda
+        System.out.println("\nFinal enrollment (forEach):");
+        enrollment.forEach((course, count) -> 
+            System.out.println("  " + course + " → " + count + " students"));
+        
+        // Immutable map
+        Map<String, Integer> defaults = Map.of("maxCapacity", 35, "waitlistCap", 10);
+        System.out.println("\nImmutable config: " + defaults);
+        
+        // Mutable key hazard
+        System.out.println("\n⚠️ Mutable Key Hazard:");
+        System.out.println("  Using mutable objects as keys can cause memory leaks!");
+        System.out.println("  Always use immutable keys like String for HashMaps.");
     }
 }

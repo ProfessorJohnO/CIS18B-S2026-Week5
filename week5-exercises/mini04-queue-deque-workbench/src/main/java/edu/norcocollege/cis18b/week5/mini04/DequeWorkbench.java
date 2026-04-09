@@ -6,32 +6,36 @@ import java.util.Deque;
 public class DequeWorkbench {
 
     public static void main(String[] args) {
+
         runFifoDemo();
         runLifoDemo();
     }
 
     private static void runFifoDemo() {
+
         Deque<String> helpDesk = new ArrayDeque<>();
 
         helpDesk.addLast("import roster");
         helpDesk.addLast("email reminder");
         helpDesk.addFirst("urgent outage");
 
-        while (!helpDesk.isEmpty()) {
+        while(!helpDesk.isEmpty()) {
             System.out.println("FIFO processed: " + helpDesk.removeFirst());
         }
     }
 
     private static void runLifoDemo() {
+
         Deque<String> undoStack = new ArrayDeque<>();
 
         undoStack.push("rename file");
         undoStack.push("insert checkpoint");
+        undoStack.push("delete line");
 
-        while (!undoStack.isEmpty()) {
+        while(!undoStack.isEmpty()) {
             System.out.println("Undo popped: " + undoStack.pop());
         }
 
-        // TODO: Add one more stack action and show the updated LIFO behavior.
+        System.out.println("ArrayDeque is preferred over the legacy Stack class.");
     }
 }

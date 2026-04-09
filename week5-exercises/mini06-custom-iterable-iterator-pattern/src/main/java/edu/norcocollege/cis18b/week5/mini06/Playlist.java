@@ -9,22 +9,25 @@ public class Playlist implements Iterable<PlaylistItem> {
 
     private final List<PlaylistItem> items = new ArrayList<>();
 
-    public void add(PlaylistItem item) {
+    public void add(PlaylistItem item){
         items.add(item);
     }
 
     @Override
     public Iterator<PlaylistItem> iterator() {
-        // Default traversal: insertion order.
+
         return List.copyOf(items).iterator();
     }
 
-    public Iterator<PlaylistItem> priorityIterator() {
-        // Alternate traversal: highest priority first.
+    public Iterator<PlaylistItem> priorityIterator(){
+
         List<PlaylistItem> sorted = new ArrayList<>(items);
-        sorted.sort(Comparator.comparingInt(PlaylistItem::getPriority).reversed());
+
+        sorted.sort(
+                Comparator.comparingInt(PlaylistItem::getPriority)
+                .reversed()
+        );
+
         return sorted.iterator();
     }
-
-    // TODO: Add a third traversal strategy for the extension challenge.
 }
