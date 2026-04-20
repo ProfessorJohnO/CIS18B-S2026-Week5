@@ -14,8 +14,13 @@ public class PlaylistDemo {
 
         System.out.println("Default order: " + titles(playlist.iterator()));
         System.out.println("Priority order: " + titles(playlist.priorityIterator()));
+        System.out.println("Title order: " + titles(playlist.titleIterator()));
 
-        // TODO: Add a brief reflection in your submission about when built-in iteration would be enough.
+        System.out.println(
+            "Reflection: Built-in iteration is enough when one obvious order exists. " +
+            "A custom iterator is useful when the same data needs different traversal views, " +
+            "such as insertion order, priority order, or alphabetical order."
+        );
     }
 
     static List<String> titles(Iterator<PlaylistItem> iterator) {
