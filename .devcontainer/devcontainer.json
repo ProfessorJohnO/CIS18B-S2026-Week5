@@ -1,9 +1,7 @@
 {
-  "name": "CIS-18B Week5 Dev Container",
-  "image": "mcr.microsoft.com/devcontainers/java:1-25-bookworm",
-  "features": {
-    "ghcr.io/devcontainers/features/maven:1": {}
-  },
+  "name": "CIS-18B Dev Container",
+  "image": "mcr.microsoft.com/devcontainers/java:17",
+  "features": {},
   "customizations": {
     "vscode": {
       "extensions": [
