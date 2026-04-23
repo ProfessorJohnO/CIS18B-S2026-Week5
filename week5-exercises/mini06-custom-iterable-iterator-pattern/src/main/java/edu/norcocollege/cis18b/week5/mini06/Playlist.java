@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.Iterator;
 import java.util.List;
+import java.util.concurrent.CopyOnWriteArrayList;
 
 public class Playlist implements Iterable<PlaylistItem> {
 
@@ -27,4 +28,10 @@ public class Playlist implements Iterable<PlaylistItem> {
     }
 
     // TODO: Add a third traversal strategy for the extension challenge.
+    public Iterator<PlaylistItem> alphabeticallyIterator()
+    {
+        List<PlaylistItem>  alphabetically = new ArrayList<>(items);
+        alphabetically.sort(Comparator.comparing(PlaylistItem::getTitle));
+        return alphabetically.iterator();
+    }
 }
