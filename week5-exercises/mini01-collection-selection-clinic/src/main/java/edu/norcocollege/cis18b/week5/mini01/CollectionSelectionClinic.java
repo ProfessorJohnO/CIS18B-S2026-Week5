@@ -24,7 +24,10 @@ public class CollectionSelectionClinic {
             new Scenario("Unique course codes", "Set", "Values should appear once.", "LinkedHashSet"),
             new Scenario("Student score lookup by ID", "Map", "Key-based lookup is the core operation.", "HashMap"),
             new Scenario("Help desk intake", "Queue", "First ticket in should be processed first.", "ArrayDeque"),
-            new Scenario("Undo operations", "Deque", "LIFO behavior is needed for undo.", "ArrayDeque")
+            new Scenario("Undo operations", "Deque", "LIFO behavior is needed for undo.", "ArrayDeque"),
+            // TODO
+            new Scenario("Assignments", "Set", "Only one assignment per section(s).", "LinkedHashSet")
+
         );
 
         for (Scenario scenario : scenarios) {
