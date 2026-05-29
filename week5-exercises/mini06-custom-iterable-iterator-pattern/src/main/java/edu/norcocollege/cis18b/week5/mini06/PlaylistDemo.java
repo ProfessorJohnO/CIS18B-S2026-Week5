@@ -8,21 +8,26 @@ public class PlaylistDemo {
 
     public static void main(String[] args) {
         Playlist playlist = new Playlist();
+
         playlist.add(new PlaylistItem("Intro", 1));
         playlist.add(new PlaylistItem("Demo", 2));
         playlist.add(new PlaylistItem("Quiz", 3));
 
         System.out.println("Default order: " + titles(playlist.iterator()));
         System.out.println("Priority order: " + titles(playlist.priorityIterator()));
+        System.out.println("Reverse order: " + titles(playlist.reverseIterator()));
 
-        // TODO: Add a brief reflection in your submission about when built-in iteration would be enough.
+        // Built-in iteration would be enough if the playlist
+        // only needed one traversal order.
     }
 
     static List<String> titles(Iterator<PlaylistItem> iterator) {
         List<String> titles = new ArrayList<>();
+
         while (iterator.hasNext()) {
             titles.add(iterator.next().getTitle());
         }
+
         return titles;
     }
 }

@@ -24,9 +24,17 @@ public class SetComparisonDemo {
         caseInsensitive.addAll(tags);
         System.out.println("TreeSet (case-insensitive): " + caseInsensitive);
 
-        // TODO: Replace with your own comparator (e.g., by length then alphabetically).
-        Set<String> customOrder = new TreeSet<>(Comparator.comparingInt(String::length).thenComparing(String::compareTo));
+        Set<String> customOrder = new TreeSet<>(
+            Comparator.comparingInt(String::length)
+                      .thenComparing(String::compareTo)
+        );
+
         customOrder.addAll(tags);
+
         System.out.println("TreeSet (custom comparator): " + customOrder);
+
+        System.out.println("HashSet does not guarantee iteration order.");
+        System.out.println("LinkedHashSet preserves insertion order.");
+        System.out.println("TreeSet keeps elements sorted.");
     }
 }
