@@ -35,12 +35,12 @@ public class EnrollmentMapDemo {
         departments.computeIfAbsent("CIS", key -> new ArrayList<>()).add("SEC-102");
         System.out.println("Grouped sections: " + departments);
 
-        // Mutable keys are hazardous in hash-based maps because a HashMap stores
-        // each key at a bucket determined by its hashCode() at insertion time.
-        // If a mutable key object is modified after insertion, its hashCode changes,
-        // so the map can no longer find it at the original bucket — the entry becomes
-        // permanently unreachable even though it still exists in the map.
-        // Always use immutable objects (like String or Integer) as map keys.
-        System.out.println("Note: mutable keys break HashMap lookup after mutation.");
+        // Mutable key hazard: if a key object is mutated after being inserted, its hashCode
+        // changes. The map stored it in a bucket based on the original hash, so any subsequent
+        // get() or containsKey() call computes the new hash, looks in the wrong bucket, and
+        // returns null even though the entry still exists. The entry becomes permanently
+        // unreachable without iterating all entries. Always use immutable objects as map keys.
+        System.out.println("Mutable key hazard: mutating a key after insertion changes its hashCode, " +
+            "making the entry unreachable via get() because the map looks in the wrong bucket.");
     }
 }

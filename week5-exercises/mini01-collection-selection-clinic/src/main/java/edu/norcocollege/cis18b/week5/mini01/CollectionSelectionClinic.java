@@ -25,7 +25,8 @@ public class CollectionSelectionClinic {
             new Scenario("Student score lookup by ID", "Map", "Key-based lookup is the core operation.", "HashMap"),
             new Scenario("Help desk intake", "Queue", "First ticket in should be processed first.", "ArrayDeque"),
             new Scenario("Undo operations", "Deque", "LIFO behavior is needed for undo.", "ArrayDeque"),
-            new Scenario("Sorted student grades", "Set", "Grades must be unique and sorted for ranking.", "TreeSet")
+            new Scenario("Sorted student grades", "Set", "Grades must be unique and sorted for ranking.", "TreeSet"),
+            new Scenario("Browser history navigation", "Deque", "Both ends need fast access for back and forward navigation.", "ArrayDeque")
         );
 
         for (Scenario scenario : scenarios) {
