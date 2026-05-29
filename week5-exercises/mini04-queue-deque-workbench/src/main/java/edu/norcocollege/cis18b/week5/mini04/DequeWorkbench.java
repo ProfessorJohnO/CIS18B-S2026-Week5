@@ -17,6 +17,8 @@ public class DequeWorkbench {
         helpDesk.addLast("email reminder");
         helpDesk.addFirst("urgent outage");
 
+        System.out.println("FIFO queue: " + helpDesk);
+
         while (!helpDesk.isEmpty()) {
             System.out.println("FIFO processed: " + helpDesk.removeFirst());
         }
@@ -27,11 +29,16 @@ public class DequeWorkbench {
 
         undoStack.push("rename file");
         undoStack.push("insert checkpoint");
+        undoStack.push("delete paragraph");
+
+        System.out.println("LIFO stack: " + undoStack);
 
         while (!undoStack.isEmpty()) {
             System.out.println("Undo popped: " + undoStack.pop());
         }
 
-        // TODO: Add one more stack action and show the updated LIFO behavior.
+        System.out.println(
+            "ArrayDeque is preferred over legacy Stack because it is faster and more flexible."
+        );
     }
 }
