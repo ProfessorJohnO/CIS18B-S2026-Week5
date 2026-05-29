@@ -23,10 +23,14 @@ public class SetComparisonDemo {
         Set<String> caseInsensitive = new TreeSet<>(String.CASE_INSENSITIVE_ORDER);
         caseInsensitive.addAll(tags);
         System.out.println("TreeSet (case-insensitive): " + caseInsensitive);
+        // With CASE_INSENSITIVE_ORDER, "Queue" and "queue" compare as equal, so TreeSet keeps
+        // only the first one added and treats the second as a duplicate. Comparator choice
+        // directly determines what the set considers a duplicate — two logically-identical
+        // strings may be separate entries under natural order but collapsed into one under
+        // a case-insensitive comparator.
 
-        // TODO: Replace with your own comparator (e.g., by length then alphabetically).
         Set<String> customOrder = new TreeSet<>(Comparator.comparingInt(String::length).thenComparing(String::compareTo));
         customOrder.addAll(tags);
-        System.out.println("TreeSet (custom comparator): " + customOrder);
+        System.out.println("TreeSet (custom comparator - by length then alpha): " + customOrder);
     }
 }

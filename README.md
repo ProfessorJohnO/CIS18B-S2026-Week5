@@ -1,5 +1,83 @@
 # Week 5 Lesson: Collections, Iterators, and Data Structure Tradeoffs
 
+---
+
+## Student Submission — CIS18B Week 5
+
+### What This Project Is
+
+Six mini-assignments covering Java Collections, Iterators, ListIterator, Set ordering, Queue/Deque, Map operations, and a custom Iterable/Iterator pattern.
+
+### Completed Mini-Assignments
+
+| Mini | Name | Status |
+|------|------|--------|
+| mini01 | Collection Selection Clinic | Complete |
+| mini02 | List Mechanics & ListIterator | Complete |
+| mini03 | Set Semantics & Ordering | Complete |
+| mini04 | Queue & Deque Workbench | Complete |
+| mini05 | Map Core Operations | Complete |
+| mini06 | Custom Iterable / Iterator Pattern | Complete |
+
+### Prerequisites
+
+- Java 17+ (tested with Java 25 / Temurin)
+- Apache Maven 3.9+
+
+### How to Compile and Run Each Mini
+
+Replace `<mini-folder>` with the folder name (e.g., `mini01-collection-selection-clinic`).
+
+```bash
+cd week5-exercises/<mini-folder>
+mvn compile          # compile only
+mvn exec:java        # compile and run main class
+```
+
+Individual minis:
+
+```bash
+cd week5-exercises/mini01-collection-selection-clinic && mvn exec:java -q
+cd week5-exercises/mini02-list-mechanics-listiterator  && mvn exec:java -q
+cd week5-exercises/mini03-set-semantics-ordering       && mvn exec:java -q
+cd week5-exercises/mini04-queue-deque-workbench        && mvn exec:java -q
+cd week5-exercises/mini05-map-core-operations          && mvn exec:java -q
+cd week5-exercises/mini06-custom-iterable-iterator-pattern && mvn exec:java -q
+```
+
+### How to Run the Tests
+
+```bash
+# Run tests for a single mini
+cd week5-exercises/<mini-folder>
+mvn test
+
+# Run Mini 6 PlaylistTest specifically
+cd week5-exercises/mini06-custom-iterable-iterator-pattern
+mvn -Dtest=PlaylistTest test
+```
+
+### Key Java Concepts Used
+
+| Concept | Where Used |
+|---------|-----------|
+| `List` / `ArrayList` | Mini 1 (scenario), Mini 2 (agenda storage) |
+| `Set` / `HashSet` / `LinkedHashSet` / `TreeSet` | Mini 1 (scenario), Mini 3 (set comparison) |
+| `Map` / `HashMap` / `Map.of` | Mini 1 (scenario), Mini 5 (enrollment map) |
+| `Queue` / `Deque` / `ArrayDeque` | Mini 1 (scenario), Mini 4 (FIFO + LIFO) |
+| `Iterator` | Mini 2 (safe removal), Mini 6 (custom traversal) |
+| `ListIterator` (`set`, `add`, `remove`) | Mini 2 (bidirectional agenda editing) |
+| `Iterable<T>` (custom implementation) | Mini 6 (`Playlist` class) |
+| `Map.merge` | Mini 5 (counting update) |
+| `Map.compute` / `Map.replace` | Mini 5 (targeted update) |
+| `Map.forEach` | Mini 5 (final report output) |
+| `Map.computeIfAbsent` | Mini 5 (grouped department report) |
+| Comparator / sorted views | Mini 3 (case-insensitive + custom order TreeSet) |
+| Immutable collections (`Map.of`) | Mini 5 (configuration defaults) |
+| Multiple iterator strategies | Mini 6 (insertion order vs. priority order) |
+
+---
+
 # How to use this README.md
 
 This repository contains the lesson for this week (`README.md`, the file you're reading now), as well as your assignments for this week (`week5-exercises/`).  Each exercise has its own `README.md` file along with instructions on how to run the code and tests.

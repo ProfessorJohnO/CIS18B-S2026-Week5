@@ -1,5 +1,6 @@
 package edu.norcocollege.cis18b.week5.mini05;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -30,10 +31,16 @@ public class EnrollmentMapDemo {
         System.out.println("Defaults: " + defaults);
 
         Map<String, List<String>> departments = new HashMap<>();
-        departments.computeIfAbsent("CIS", key -> new java.util.ArrayList<>()).add("SEC-101");
-        departments.computeIfAbsent("CIS", key -> new java.util.ArrayList<>()).add("SEC-102");
+        departments.computeIfAbsent("CIS", key -> new ArrayList<>()).add("SEC-101");
+        departments.computeIfAbsent("CIS", key -> new ArrayList<>()).add("SEC-102");
         System.out.println("Grouped sections: " + departments);
 
-        // TODO: Demonstrate and explain why mutable keys are hazardous in hash-based maps.
+        // Mutable key hazard: if a key object is mutated after being inserted, its hashCode
+        // changes. The map stored it in a bucket based on the original hash, so any subsequent
+        // get() or containsKey() call computes the new hash, looks in the wrong bucket, and
+        // returns null even though the entry still exists. The entry becomes permanently
+        // unreachable without iterating all entries. Always use immutable objects as map keys.
+        System.out.println("Mutable key hazard: mutating a key after insertion changes its hashCode, " +
+            "making the entry unreachable via get() because the map looks in the wrong bucket.");
     }
 }

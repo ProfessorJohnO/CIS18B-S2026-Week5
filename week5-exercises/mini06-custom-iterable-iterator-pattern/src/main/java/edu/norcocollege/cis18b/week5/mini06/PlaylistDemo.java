@@ -15,7 +15,12 @@ public class PlaylistDemo {
         System.out.println("Default order: " + titles(playlist.iterator()));
         System.out.println("Priority order: " + titles(playlist.priorityIterator()));
 
-        // TODO: Add a brief reflection in your submission about when built-in iteration would be enough.
+        // Reflection: built-in iteration (enhanced for-loop or stream) is enough when you only
+        // need one traversal order that matches the collection's natural order — for example,
+        // a plain ArrayList of tasks iterated front-to-back. A custom Iterable adds value when
+        // the domain model needs to expose multiple, semantically-named traversal strategies
+        // (insertion order vs. priority order here) so callers can choose the right view without
+        // having to sort or filter the data themselves.
     }
 
     static List<String> titles(Iterator<PlaylistItem> iterator) {
