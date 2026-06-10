@@ -17,4 +17,4 @@ public class PlaylistItem {
 	public int getPriority() {
 		return priority;
 	}
-}
+}alr how do i test and run on github
